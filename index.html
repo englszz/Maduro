@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador Maduro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: white;
+            color: black;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .image-container {
+            margin: 20px 0;
+        }
+
+        .image-container img {
+            max-width: 250px; /* Tamaño de imagen reducido */
+            width: 100%;
+            height: auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .counter {
+            margin-top: 20px;
+        }
+
+        .counter-item {
+            display: inline-block;
+            margin: 10px 15px;
+        }
+
+        .counter-number {
+            font-size: 3rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .counter-label {
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.5rem; }
+            .counter-number { font-size: 2rem; }
+            .counter-item { margin: 10px 10px; }
+            .image-container img { max-width: 200px; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.2rem; }
+            .counter-number { font-size: 1.5rem; }
+            .counter-label { font-size: 0.9rem; }
+            .counter-item { margin: 5px 5px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="image-container">
+            <img src="maduro.png" alt="Maduro">
+        </div>
+
+        <div class="counter">
+            <div class="counter-item">
+                <span class="counter-number" id="days">0</span>
+                <span class="counter-label">Días</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="hours">0</span>
+                <span class="counter-label">Horas</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="minutes">0</span>
+                <span class="counter-label">Minutos</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="seconds">0</span>
+                <span class="counter-label">Segundos</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fecha de arresto: 3 de enero de 2026, 02:01 AM
+        const arrestDate = new Date('2026-01-03T02:01:00');
+
+        function updateCounter() {
+            const now = new Date();
+            let difference = now - arrestDate;
+
+            // Evitar números negativos si la fecha no ha ocurrido
+            if (difference < 0) difference = 0;
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+
+        updateCounter();
+        setInterval(updateCounter, 1000);
+    </script>
+</body>
+</html>
